@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIBLIA VERITAS - ACF+Strong & Comparador Bíblico</title>
+  <!-- ==================================================================
+       CONFIGURAÇÕES PRINCIPAIS — EDITE ESTE BLOCO PARA PERSONALIZAR O APP
+       1) URLs do GitHub e fontes remotas;
+       2) Nomes/nomenclaturas das Bíblias;
+       3) Ordens de preferência 1, 2 e 3.
+       A Ordem 1 é o padrão inicial. As listas podem ser reordenadas livremente.
+       ================================================================== -->
+  <script>
+    window.BIBLIA_VERITAS_CONFIG = Object.freeze({
+      // URLs da Bíblia ACF+Strong e do dicionário Strong.
+      ACF_STRONG_REMOTE_CONFIG: Object.freeze({
+        BIBLIA_ACF_STRONG_URL: 'https://github.com/PASCOA99/VERBUM/blob/main/ACF2011Strong.txt',
+        DICIONARIO_STRONG_URL: 'https://github.com/PASCOA99/VERBUM/blob/main/strong_dicionario.json'
+      }),
+
+      // Nomenclaturas e links das versões bíblicas carregadas automaticamente.
+      // Para adicionar uma versão, inclua um objeto { name: 'SIGLA', link: 'URL' }.
+      BIBLIAS_AUTO_LOAD: Object.freeze([
+        { name: 'ACF', link: 'https://github.com/PASCOA99/VERBUM/blob/main/ACF%2094.json' },
+        { name: 'KJF', link: 'https://github.com/damarals/biblias/blob/main/inst/json/KJF.json' },
+        { name: 'LTT', link: 'https://github.com/PASCOA99/VERBUM/blob/main/LTT.json' },
+        { name: 'ALM ORIG', link: 'https://github.com/PASCOA99/VERBUM/blob/main/ALM%20ORIG%20SBB.json' },
+        { name: 'ALM ANTIGA', link: 'https://github.com/PASCOA99/VERBUM/blob/main/ALMEIDA%20ANTIGA.json' },
+        { name: 'ALM 1911', link: 'https://github.com/PASCOA99/VERBUM/blob/main/ALM%201911.json' },
+        { name: 'ARC 95', link: 'https://github.com/damarals/biblias/blob/main/inst/json/ARC.json' },
+        { name: 'ARA 93', link: 'https://github.com/damarals/biblias/blob/main/inst/json/ARA.json' },
+        { name: 'NAA', link: 'https://github.com/damarals/biblias/blob/main/inst/json/NAA.json' },
+        { name: 'AS21', link: 'https://github.com/damarals/biblias/blob/main/inst/json/AS21.json' },
+        { name: 'NVI', link: 'https://github.com/damarals/biblias/blob/main/inst/json/NVI.json' },
+        { name: 'NVI23', link: 'https://github.com/PASCOA99/VERBUM/blob/main/NVI23.json' },
+        { name: 'JFAA', link: 'https://github.com/damarals/biblias/blob/main/inst/json/JFAA.json' },
+        { name: 'AR IMPBIB 67', link: 'https://github.com/PASCOA99/VERBUM/blob/main/AR%20Imprensa%20Bíblica%20(IBB%201967).json' },
+        { name: 'VULGATAPMS', link: 'https://github.com/PASCOA99/VERBUM/blob/main/VULGATA%20PMS.json' },
+        { name: 'KJA', link: 'https://github.com/PASCOA99/VERBUM/blob/main/KJA.json' },
+        { name: 'NTLH', link: 'https://github.com/damarals/biblias/blob/main/inst/json/NTLH.json' },
+        { name: 'NVT', link: 'https://github.com/damarals/biblias/blob/main/inst/json/NVT.json' },
+        { name: 'VFL', link: 'https://github.com/damarals/biblias/blob/main/inst/json/VFL.json' },
+        { name: 'MENS', link: 'https://github.com/damarals/biblias/blob/main/inst/json/MENS.json' },
+        { name: 'AVE-MARIA', link: 'https://raw.githubusercontent.com/fidalgobr/bibliaAveMariaJSON/main/bibliaAveMaria.json' },
+        { name: 'PASTORAL', link: 'https://github.com/PASCOA99/VERBUM/blob/main/PASTORAL.json' },
+        { name: 'TRADBR', link: 'https://github.com/PASCOA99/VERBUM/blob/main/TRADUÇÃO%20BRASILEIRA.json' },
+        { name: 'VFL', link: 'https://github.com/PASCOA99/VERBUM/blob/main/VERSÃO%20FÁCIL%20DE%20LER.json' },
+        { name: 'NOVAB VIVA', link: 'https://github.com/PASCOA99/VERBUM/blob/main/NBV.json' },
+        { name: 'BLIVRE', link: 'https://github.com/PASCOA99/VERBUM/blob/main/BLIVRE.json' },
+        { name: 'OLIVRO', link: 'https://github.com/PASCOA99/VERBUM/blob/main/OL.json' },
+      ]),
+
+      // ORDEM 1 — PADRÃO. Mantém a preferência que já estava configurada.
+      // ORDEM 2 — ALMEIDAS. Desde Almeida Primeira. Sugestão com prioridade para traduções tradicionais.
+      // ORDEM 3 — sugestão com prioridade para traduções modernas e leitura fluida.
+      // Altere a sequência das siglas dentro de cada lista para mudar a prioridade.
+      PREFERRED_ORDER_PRESETS: Object.freeze({
+        1: Object.freeze(['KJF','ARC','ARA','NAA','AS21','NVI','NVT','JFAA','NTLH','VFL','MENS','AVE-MARIA']),
+        2: Object.freeze(['ALM ORIG','ALM ANTIGA','ALM 1911','ARC 95','ARA 93','AS21','NAA','JFAA']),
+        3: Object.freeze(['NAA','NVI','NVI23','NVT','NTLH','AS21','VFL','KJA','KJF','ARA','ARC','JFAA','MENS','AVE-MARIA','TRADBR','LTT','ALM ORIG','ALM ANTIGA','ALM 1911','VULGATAPMS'])
+      }),
+
+      // Nomes carregados que correspondem a uma sigla usada nas listas de preferência.
+      VERSION_KEY_ALIASES: Object.freeze({ 'ARA 93': 'ARA' }),
+      PREFERRED_ORDER_STORAGE_KEY: 'bibliaVeritasPreferredOrderPreset'
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg-main: #17191b;
+      --bg-card: #202326;
+      --bg-input: #262a2d;
+      --bg-hover: #292d30;
+      --text-main: #d9dcde;
+      --text-muted: #a9afb3;
+      --accent: #a9afb3;
+      --accent-hover: #c9cdd0;
+      --border: #282828;
+      --success: #a8d3a8;
+      --warning: #f0cf59;
+      --danger: #e48d8d;
+      --font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --strong-yellow: #f0cf59;
+      --strong-yellow-soft: #ffe58a;
+      --font-size-base: 0.95rem;
+
+      /* Variáveis de estilo de texto interativos */
+      --text-font-weight: normal;
+      --text-align-mode: left;
+      --line-height-mode: 1.6;
+      --letter-spacing-mode: normal;
+      --word-spacing-mode: normal;
+      --hyphens-mode: manual;
+
+      /* Variáveis da Página da Bíblia Física */
+      --page-bg: transparent;
+      --page-text: var(--text-main);
+      --page-muted: var(--text-muted);
+      --page-accent: var(--accent);
+      --page-border: transparent;
+      --page-shadow: none;
+    }
+
+    /* Estado 1: Modo Bege Claro */
+    body.physical-bege {
+      --page-bg: #fbf0d9;
+      --page-text: #2b1e16;
+      --page-muted: #6e5849;
+      --page-accent: #8b4513;
+      --page-border: #d4b886;
+      --page-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Estado 2: Modo Cinza */
+    body.physical-cinza {
+      --page-bg: #b2b2b2;
+      --page-text: #111111;
+      --page-muted: #444444;
+      --page-accent: #000000;
+      --page-border: #8c8c8c;
+      --page-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Header com Título Centralizado */
+    header {
+      background-color: var(--bg-card);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f3f3ef;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Painel Principal de Ferramentas Centralizado */
+    .toolbar-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 10px 16px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Lado Esquerdo: Controles + Importação Centralizados */
+    .left-navigation {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      align-items: center;
+      text-align: center;
+    }
+
+    .source-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .source-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      max-width: 380px;
+      flex: 1;
+    }
+
+    input[type="text"], select, button, .btn, label, .font-size-readout {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    input[type="text"], select {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="text"] {
+      flex: 1;
+    }
+
+    button, .btn {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:hover, .btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent);
+      color: #f3f3ef;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-hover);
+    }
+
+    /* Botão Bíblia Física — neutro no tema padrão ACF Strong */
+    .btn-physical-bible {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-physical-bible:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    body.physical-bege .btn-physical-bible {
+      background-color: #d4b886;
+      color: #2b1e16;
+    }
+
+    body.physical-cinza .btn-physical-bible {
+      background-color: #b2b2b2;
+      color: #111111;
+      border-color: #8c8c8c;
+    }
+
+    .btn-toggle {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-weight: bold;
+      padding: 5px 10px;
+    }
+
+    .btn-toggle.active {
+      background-color: #353a3e;
+      color: #f3f3ef;
+      border-color: var(--accent);
+    }
+
+    /* Botão Comfort — mesma paleta cinza do leitor */
+    .btn-comfort {
+      background-color: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-comfort:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-comfort.active {
+      background-color: #353a3e;
+      color: #f3f3ef;
+      border-color: var(--accent);
+    }
+
+    .nav-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Single / Compare Options */
+    .single-config {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .single-config.hidden {
+      display: none;
+    }
+
+    .compare-config {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .compare-config.active {
+      display: flex;
+    }
+
+    .compare-select {
+      max-width: 105px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
+    }
+    .preference-order-select {
+      max-width: 126px;
+      min-width: 112px;
+    }
+
+    /* Lado Direito: Caixa Visual de Navegação por Capítulos */
+    .chapter-picker-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      width: fit-content;
+      align-self: flex-start;
+    }
+
+    .chapter-picker-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(20, 26px);
+      gap: 4px;
+      justify-content: start;
+    }
+
+    @media (max-width: 1000px) {
+      .chapter-grid {
+        grid-template-columns: repeat(10, 26px);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .chapter-grid {
+        grid-template-columns: repeat(5, 26px);
+      }
+    }
+
+    .chapter-btn {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: var(--accent);
+      border: none;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .chapter-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .chapter-btn.active {
+      background-color: #353a3e;
+      color: #f3f3ef;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Header Fixo de Indicativo de Versão */
+    .fixed-header-container {
+      background-color: var(--bg-main);
+      padding: 8px 20px 6px 20px;
+      display: flex;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+    }
+
+    .headers-grid {
+      display: grid;
+      gap: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .column-header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #c9cdd0;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    body.physical-bege .column-header {
+      background-color: #f4e4c1;
+      color: #8b4513;
+      border-color: #d4b886;
+    }
+
+    body.physical-cinza .column-header {
+      background-color: #999999;
+      color: #111111;
+      border-color: #777777;
+    }
+
+    /* Main Content Area */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Formato de Página de Bíblia */
+    .reading-wrapper {
+      width: fit-content;
+      height: fit-content;
+      margin: 0 auto;
+      background-color: var(--page-bg);
+      border: 1px solid var(--page-border);
+      box-shadow: var(--page-shadow);
+      border-radius: 4px;
+      padding: 25px 30px;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+
+    /* Quando somente a ACF+Strong está aberta, recupera a largura confortável
+       do leitor interlinear isolado. Ao comparar, volta automaticamente às colunas. */
+    .reading-wrapper.single-acf-reading {
+      width: min(100%, 960px);
+      padding-left:16px;
+      padding-right:16px;
+    }
+    .headers-grid.single-acf-grid {
+      width: min(100%, 960px);
+    }
+
+    .verse-row {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 12px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    .verse-cell {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      line-height: var(--line-height-mode);
+      letter-spacing: var(--letter-spacing-mode);
+      word-spacing: var(--word-spacing-mode);
+      hyphens: var(--hyphens-mode);
+      -webkit-hyphens: var(--hyphens-mode);
+      font-size: var(--font-size-base);
+      font-family: var(--font-family);
+      font-weight: var(--text-font-weight);
+      text-align: var(--text-align-mode);
+      color: var(--page-text);
+      transition: color 0.3s ease;
+    }
+
+    /* Formatação dos números no modo Comfort */
+    .verse-num {
+      font-weight: 400;
+      color: var(--strong-yellow);
+      font-size: 0.85em;
+      margin-right: 4px;
+      vertical-align: baseline;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+
+    body.physical-bege .verse-num,
+    body.physical-cinza .verse-num { color: var(--strong-yellow); }
+
+    .bottom-nav-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 35px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .bottom-nav-btn {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.physical-bege .bottom-nav-btn {
+      background-color: #f4e4c1;
+      color: #2b1e16;
+      border-color: #d4b886;
+    }
+
+    body.physical-cinza .bottom-nav-btn {
+      background-color: #999999;
+      color: #111111;
+      border-color: #777777;
+    }
+
+    .bottom-nav-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    body.physical-bege .bottom-nav-btn:hover {
+      background-color: #ebd3a7;
+      color: #8b4513;
+      border-color: #8b4513;
+    }
+
+    body.physical-cinza .bottom-nav-btn:hover {
+      background-color: #888888;
+      color: #000000;
+      border-color: #000000;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 40px;
+    }
+
+    #folder-input {
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 100;
+      border-left: 4px solid var(--accent);
+      font-size: 0.85rem;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-main);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-input);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--bg-hover);
+    }
+
+
+    /* ================================================================
+       Integração ACF+Strong: coluna fixa à esquerda + modais Strong
+       ================================================================ */
+    main { overflow: auto; }
+    .acf-search-box { display:flex; gap:6px; align-items:center; justify-content:center; flex:1; max-width:560px; }
+    .acf-search-box input { min-width:180px; }
+    .folder-icon-btn { width:31px; min-width:31px; height:30px; padding:0; display:inline-flex; align-items:center; justify-content:center; font-size:1rem; line-height:1; }
+    .folder-icon-btn span { transform:translateY(-.5px); }
+    #acf-search-btn, #acf-back-btn { flex:0 0 auto; }
+    #acf-back-btn { display:none; }
+    .font-size-control { display:inline-flex; flex-direction:column; align-items:stretch; justify-content:flex-end; margin-top:-11px; }
+    .font-size-readout { min-width:54px; height:14px; display:flex; align-items:center; justify-content:center; padding:0 4px; color:#8f969a; background:#24282b; border:1px solid var(--border); border-bottom:0; border-radius:4px 4px 0 0; font-size:.61rem; line-height:1; letter-spacing:.01em; opacity:1; visibility:visible; transform:translateY(0); transition:opacity .18s ease, visibility .18s ease, transform .18s ease; }
+    .font-size-readout.is-hidden { opacity:0; visibility:hidden; transform:translateY(2px); }
+    .font-size-buttons { display:flex; gap:0; align-items:center; }
+    .font-size-buttons .btn-toggle { width:27px; min-width:27px; height:28px; padding:0; justify-content:center; border-radius:0; }
+    .font-size-buttons .btn-toggle:first-child { border-radius:4px 0 0 4px; }
+    .font-size-buttons .btn-toggle:last-child { margin-left:-1px; border-radius:0 4px 4px 0; }
+    .acf-column-header { border-color:var(--border); color:#c9cdd0; }
+    .acf-header-inner { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
+    .acf-header-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .acf-quick-compare-btn, .acf1994-close { width:24px; height:24px; min-width:24px; padding:0; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:transparent; color:var(--text-muted); border:1px solid var(--border); font-size:.78rem; line-height:1; }
+    .acf-quick-compare-btn:hover, .acf1994-close:hover { background:var(--bg-hover); border-color:var(--accent); color:#f3f3ef; }
+    .acf-quick-compare-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .acf1994-header { position:relative; border-color:var(--border); color:#c9cdd0; animation:acf1994SlideIn .24s ease-out both; }
+    .acf1994-header-inner { display:flex; align-items:center; justify-content:center; gap:6px; min-width:0; }
+    .acf1994-cell { animation:acf1994SlideIn .24s ease-out both; }
+    @keyframes acf1994SlideIn { from { opacity:.15; transform:translateX(-34px); } to { opacity:1; transform:translateX(0); } }
+    .verse-cell.acf-strong-cell { position:relative; }
+    .acf-section-titles { margin:0 0 .38rem 0; }
+    .acf-section-title { color:var(--page-muted); font-style:italic; border-left:3px solid #71777c; padding:.18rem .45rem; margin:0 0 .22rem 0; line-height:1.42; }
+    .acf-section-title:last-child { margin-bottom:0; }
+    .verse-body { display:grid; grid-template-columns:1.35rem minmax(0,1fr); column-gap:4px; align-items:start; min-width:0; }
+    .verse-body .verse-num { margin-right:0; text-align:right; min-width:0; }
+    .acf-verse-body .verse-num { padding-top:1.13em; }
+    .verse-text-content { min-width:0; }
+    .compare-align-spacer { height:0; pointer-events:none; }
+    .compare-verse-text { display:block; min-width:0; }
+    .acf-verse-text { display:block; line-height:inherit; font-family:inherit; min-width:0; }
+    .verse-cell > :not(.verse-num), .acf-pt, .acf-plain { font-family:inherit; }
+    .acf-iw { display:inline-flex; flex-direction:column; align-items:center; justify-content:flex-end; vertical-align:bottom; margin:0 .055em .13em; line-height:1.16; max-width:100%; }
+    .acf-orig { color:var(--strong-yellow); font-size:.89em; min-height:1.18em; white-space:nowrap; text-align:center; font-family:'Palatino Linotype','Book Antiqua',Palatino,'Noto Serif','Times New Roman',serif; font-weight:500; text-rendering:optimizeLegibility; font-variant-ligatures:common-ligatures; }
+    .acf-orig.hebrew-original { direction:rtl; unicode-bidi:isolate; font-family:'SBL Hebrew','Noto Serif Hebrew','Ezra SIL','Times New Roman','Noto Serif',serif; font-size:.94em; }
+    .acf-orig.greek-original { direction:ltr; unicode-bidi:isolate; font-family:'Palatino Linotype','Book Antiqua',Palatino,'Noto Serif','Times New Roman',serif; font-size:.91em; }
+    .acf-pt { color:var(--page-text); font-size:1em; white-space:pre-wrap; text-align:center; }
+    .acf-plain { display:inline-block; color:var(--page-text); padding-top:1.07em; vertical-align:bottom; white-space:pre-wrap; line-height:1.16; margin-bottom:.13em; }
+    .acf-iw.clickable { cursor:pointer; border-radius:4px; padding:0 .06em; position:relative; -webkit-tap-highlight-color:transparent; }
+    .acf-iw.clickable:hover { background:rgba(240,207,89,.13); outline:1px solid rgba(240,207,89,.42); z-index:12; }
+    .acf-iw.clickable::after { content:attr(data-hover-label); position:absolute; left:50%; bottom:calc(100% + .5rem); transform:translate(-50%,4px); opacity:0; visibility:hidden; pointer-events:none; z-index:90; min-width:max-content; max-width:min(280px,80vw); padding:.36rem .52rem; border:1px solid var(--border); border-radius:5px; background:var(--bg-card); color:var(--text-main); box-shadow:0 7px 20px rgba(0,0,0,.38); font-size:.74rem; font-weight:600; line-height:1.3; white-space:pre-line; transition:opacity .12s, transform .12s, visibility .12s; }
+    .acf-iw.clickable:hover::after { opacity:1; visibility:visible; transform:translate(-50%,0); }
+
+    /* Modo de leitura limpa: esconde o original sem remover os dados Strong. */
+    body.hide-originals .acf-orig { display:none !important; }
+    body.hide-originals .acf-iw {
+      display:inline;
+      vertical-align:baseline;
+      margin:0;
+      line-height:inherit;
+      max-width:none;
+    }
+    body.hide-originals .acf-pt {
+      display:inline;
+      font-size:1em;
+      text-align:inherit;
+      white-space:normal;
+    }
+    body.hide-originals .acf-plain {
+      display:inline;
+      padding-top:0;
+      vertical-align:baseline;
+      line-height:inherit;
+      margin-bottom:0;
+      white-space:normal;
+    }
+    /* No modo limpo, todos os fragmentos participam do mesmo fluxo de texto.
+       Isso evita espaços artificiais e quebras desalinhadas entre segmentos Strong. */
+    body.hide-originals .acf-verse-text {
+      white-space:normal;
+      text-align:inherit;
+    }
+    /* No modo limpo, o número do versículo volta à mesma linha das outras versões. */
+    body.hide-originals .acf-verse-body .verse-num {
+      padding-top:0;
+    }
+
+    .strong-hit { background:rgba(240,207,89,.14)!important; outline:1px solid rgba(240,207,89,.45)!important; }
+    .strong-hit .acf-pt { color:var(--strong-yellow-soft); font-weight:700; }
+    .search-mark { color:var(--strong-yellow-soft); font-weight:700; background:rgba(240,207,89,.13); border-radius:3px; padding:0 .02em; }
+
+    .overlay { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.76); display:none; align-items:center; justify-content:center; padding:1rem; }
+    .overlay.open { display:flex; }
+    .modal { width:min(900px,96vw); max-height:90vh; overflow:auto; background:var(--bg-card); border:1px solid var(--border); border-radius:9px; box-shadow:0 18px 60px rgba(0,0,0,.55); }
+    .modal.wide { width:min(1320px,98vw); }
+    .modal-head { position:sticky; top:0; z-index:3; background:var(--bg-card); border-bottom:1px solid var(--border); padding:.8rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:.8rem; }
+    .modal-title { margin:0; color:var(--text-main); font-size:1.1rem; }
+    .close-btn { min-width:2.35rem; font-size:1.05rem; }
+    .modal-body { padding:1rem; }
+    .strong-top { display:grid; grid-template-columns:minmax(180px,.8fr) minmax(0,2fr); gap:1rem; }
+    .strong-card { border:1px solid var(--border); background:var(--bg-input); border-radius:7px; padding:.82rem; }
+    .lemma { font-size:1.75em; color:var(--strong-yellow); margin:.2rem 0; font-family:'Palatino Linotype','Book Antiqua',Palatino,'Noto Serif Hebrew','Noto Serif','Times New Roman',serif; text-rendering:optimizeLegibility; }
+    .translit { color:var(--text-main); font-size:1.05em; }
+    .meta-line { color:var(--text-muted); margin-top:.42rem; white-space:pre-wrap; line-height:1.45; }
+    .code-tabs { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.8rem; }
+    .code-tab.active { outline:2px solid var(--strong-yellow); }
+    .senses { margin-top:.9rem; border-top:1px solid var(--border); padding-top:.7rem; }
+    .sense { --sense-depth:0; display:grid; grid-template-columns:3.35rem minmax(0,1fr); gap:.55rem; padding:.42rem .35rem .42rem calc(.35rem + var(--sense-depth) * 1.1rem); margin-left:calc(var(--sense-depth) * .4rem); border-bottom:1px solid var(--border); line-height:1.45; }
+    .sense-label { color:var(--strong-yellow); font-weight:700; white-space:nowrap; }
+    .sense-text { color:var(--text-main); }
+    .modal-actions { display:flex; gap:.55rem; flex-wrap:wrap; margin-top:1rem; }
+    .notice { padding:.7rem .8rem; border:1px solid var(--border); border-radius:7px; background:var(--bg-input); color:var(--text-muted); }
+    .notice.error { border-color:var(--danger); color:#ffb8b8; }
+    .results-summary { display:flex; gap:.8rem; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:.8rem; }
+    .results-count { color:var(--text-main); font-size:1.03em; }
+    .result-grid { border:1px solid var(--border); border-radius:7px; overflow:hidden; }
+    .result-row { display:grid; grid-template-columns:155px minmax(0,1fr); border-bottom:1px solid var(--border); background:var(--bg-main); }
+    .result-row:last-child { border-bottom:0; }
+    .result-ref { padding:.72rem; border-right:1px solid var(--border); color:var(--accent); font-weight:700; cursor:pointer; }
+    .result-ref:hover { text-decoration:underline; background:var(--bg-hover); }
+    .result-verse { padding:.55rem .75rem; min-width:0; font-family:var(--font-family); line-height:var(--line-height-mode); }
+    .pager { display:flex; align-items:center; justify-content:center; gap:.55rem; margin-top:.85rem; flex-wrap:wrap; }
+    .small { font-size:.88em; color:var(--text-muted); }
+
+    @media (max-width:820px) {
+      .strong-top { grid-template-columns:1fr; }
+      .result-row { grid-template-columns:120px minmax(0,1fr); }
+      .acf-search-box { max-width:100%; flex-basis:100%; }
+    }
+    @media (max-width:600px) {
+      .result-row { grid-template-columns:1fr; }
+      .result-ref { border-right:0; border-bottom:1px solid var(--border); }
+      .modal-body { padding:.7rem; }
+    }
+
+    /* ================================================================
+       V7 — painel limpo, divisores originais e capítulos 25 por linha
+       ================================================================ */
+
+    /* A cor estrutural volta ao tom do CANELA DE FOGO original (#282828).
+       No tema cinza atual ela é apenas discretamente mais clara que o painel. */
+    :root { --menu-divider:#282828; }
+
+    /* Busca ACF compacta. */
+    .acf-search-box { max-width:390px; flex:0 1 auto; }
+    #acf-search-input {
+      flex:0 1 235px;
+      width:235px;
+      min-width:120px;
+      max-width:42vw;
+    }
+    #acf-search-btn { width:auto; min-width:0; padding-left:9px; padding-right:9px; }
+
+    /* O console esquerdo não usa contornos individuais. */
+    .left-navigation input[type="text"],
+    .left-navigation select,
+    .left-navigation button,
+    .left-navigation .btn,
+    .left-navigation .font-size-readout {
+      border:none !important;
+      outline:none;
+      box-shadow:none;
+    }
+    .left-navigation input[type="text"]:focus,
+    .left-navigation select:focus,
+    .left-navigation button:focus-visible {
+      outline:1px solid #303437;
+      outline-offset:1px;
+    }
+    .font-size-readout { border-bottom:0 !important; }
+    .font-size-buttons .btn-toggle:last-child { margin-left:0; }
+
+    /* SOMENTE as três linhas estruturais: após título, após console e após
+       os cabeçalhos fixos. Não há divisores internos no console. */
+    header { border-bottom-color:var(--menu-divider); }
+    .toolbar-panel { border-bottom-color:var(--menu-divider); }
+    .fixed-header-container { border-bottom-color:var(--menu-divider); }
+    .nav-container,
+    .compare-config,
+    .compare-config.active,
+    .single-config {
+      border-top:none !important;
+      border-bottom:none !important;
+    }
+    .nav-container { padding-top:0; }
+    .compare-config.active { padding-top:0; }
+
+    /* A mesma cor envolve as caixas estruturais permitidas. */
+    .column-header,
+    .acf-column-header,
+    .acf1994-header,
+    .chapter-picker-box {
+      border-color:var(--menu-divider) !important;
+    }
+
+    /* O seletor de modo muda para a linha das versões quando houver comparação. */
+    #mode-home-marker { display:none; }
+    .mode-group { flex:0 0 auto; }
+    #select-mode { min-width:116px; }
+    .compare-config .mode-group { margin-right:2px; }
+    .versions-label { white-space:nowrap; text-transform:none; }
+
+    /* A caixa de capítulos aproveita mais largura do console. Em telas largas,
+       são exatamente 25 capítulos por linha. Depois de 5 s permanecem visíveis
+       as duas primeiras linhas (até 50); hover/foco expande o restante. */
+    .toolbar-panel { gap:10px; }
+    .left-navigation { min-width:0; }
+    .chapter-picker-box {
+      flex:0 0 auto;
+      width:max-content;
+      max-width:calc(100vw - 24px);
+      padding:8px 10px;
+      transition:max-height .2s ease, padding .2s ease;
+    }
+    .chapter-grid {
+      grid-template-columns:repeat(25, 22px);
+      gap:3px;
+      justify-content:start;
+    }
+    .chapter-btn {
+      width:22px;
+      height:24px;
+      font-size:.75rem;
+    }
+    .chapter-picker-box.chapter-collapsed .chapter-btn:nth-child(n+51) { display:none; }
+    .chapter-picker-box.chapter-collapsed:hover .chapter-btn:nth-child(n+51),
+    .chapter-picker-box.chapter-collapsed:focus-within .chapter-btn:nth-child(n+51) { display:flex; }
+
+    /* Responsividade: 25 colunas é preservado sempre que houver espaço físico;
+       em telas menores reduz-se a grade para evitar overflow horizontal. */
+    @media (max-width:1180px) {
+      .chapter-grid { grid-template-columns:repeat(15, 22px); }
+      .chapter-picker-box.chapter-collapsed .chapter-btn:nth-child(n+31) { display:none; }
+      .chapter-picker-box.chapter-collapsed:hover .chapter-btn:nth-child(n+31),
+      .chapter-picker-box.chapter-collapsed:focus-within .chapter-btn:nth-child(n+31) { display:flex; }
+    }
+    @media (max-width:820px) {
+      .toolbar-panel { gap:8px; }
+      .acf-search-box { max-width:390px; flex-basis:auto; }
+      #acf-search-input { width:min(235px,52vw); max-width:52vw; }
+      .chapter-grid { grid-template-columns:repeat(10, 22px); }
+      .chapter-picker-box.chapter-collapsed .chapter-btn:nth-child(n+21) { display:none; }
+      .chapter-picker-box.chapter-collapsed:hover .chapter-btn:nth-child(n+21),
+      .chapter-picker-box.chapter-collapsed:focus-within .chapter-btn:nth-child(n+21) { display:flex; }
+    }
+    @media (max-width:500px) {
+      #acf-search-input { width:min(190px,48vw); max-width:48vw; }
+      #select-mode { min-width:104px; }
+      .chapter-grid { grid-template-columns:repeat(5, 22px); }
+      .chapter-picker-box.chapter-collapsed .chapter-btn:nth-child(n+11) { display:none; }
+      .chapter-picker-box.chapter-collapsed:hover .chapter-btn:nth-child(n+11),
+      .chapter-picker-box.chapter-collapsed:focus-within .chapter-btn:nth-child(n+11) { display:flex; }
+    }
+
+    /* ================================================================
+       V8 — Livro/Capítulo na primeira linha + console mais centralizado
+       ================================================================ */
+    .toolbar-panel {
+      justify-content:center;
+      align-items:flex-start;
+      gap:14px;
+    }
+    .left-navigation {
+      flex:1 1 760px;
+      max-width:820px;
+      min-width:0;
+      gap:6px;
+    }
+    .source-row {
+      justify-content:center;
+      gap:6px;
+    }
+    .acf-search-box {
+      max-width:none;
+      flex:0 1 auto;
+      width:auto;
+      gap:6px;
+      flex-wrap:nowrap;
+      align-items:center;
+    }
+    .search-nav-spacer {
+      display:inline-block;
+      flex:0 0 31px;
+      width:31px;
+      height:1px;
+    }
+    .top-book-group, .top-chapter-group {
+      flex:0 0 auto;
+      align-items:center;
+    }
+    #select-book { width:145px; max-width:145px; }
+    #select-chapter { width:124px; max-width:124px; }
+    .nav-container { gap:7px; }
+    .compare-config { gap:5px; }
+    .chapter-picker-box { margin-left:0; margin-right:0; }
+
+    @media (max-width:1180px) {
+      .toolbar-panel { gap:10px; }
+      .left-navigation { flex-basis:690px; max-width:760px; }
+      .search-nav-spacer { flex-basis:24px; width:24px; }
+      #select-book { width:132px; max-width:132px; }
+      #select-chapter { width:116px; max-width:116px; }
+    }
+    @media (max-width:820px) {
+      .toolbar-panel { justify-content:center; }
+      .left-navigation { flex:1 1 100%; max-width:none; }
+      .acf-search-box { flex-wrap:wrap; justify-content:center; }
+      .search-nav-spacer { flex-basis:18px; width:18px; }
+    }
+    @media (max-width:600px) {
+      .search-nav-spacer { display:none; }
+      #select-book { width:126px; max-width:126px; }
+      #select-chapter { width:110px; max-width:110px; }
+    }
+
+  </style>
+</head>
+<body class="hide-originals">
+
+  <header>
+    <h1>BIBLIA VERITAS</h1>
+  </header>
+
+  <section class="toolbar-panel">
+    <div class="left-navigation">
+      <div class="source-row">
+        <div class="acf-search-box">
+          <input type="file" id="folder-input" webkitdirectory directory multiple onclick="this.value=null;" onchange="loadFromFolder(event)">
+          <button class="btn-secondary folder-icon-btn" onclick="document.getElementById('folder-input').click()" title="Abrir Pasta" aria-label="Abrir Pasta"><span aria-hidden="true">📁</span></button>
+          <input type="text" id="acf-search-input" placeholder="Pesquisar - ACF 2011" disabled>
+          <button id="acf-search-btn" onclick="searchACF()" disabled>Buscar</button>
+          <span class="search-nav-spacer" aria-hidden="true"></span>
+          <div class="select-group top-book-group"><select id="select-book" onchange="onBookChange()" aria-label="Livro" title="Livro"></select></div>
+          <div class="select-group top-chapter-group"><select id="select-chapter" onchange="onChapterChange()" aria-label="Capítulo" title="Capítulo"></select></div>
+          <button id="acf-back-btn" class="btn-secondary" onclick="returnToPreviousLocation()">← Voltar</button>
+        </div>
+      </div>
+
+      <div class="nav-container">
+        <span id="mode-home-marker" aria-hidden="true"></span>
+        <div class="select-group mode-group" id="mode-group">
+          <select id="select-mode" onchange="onModeChange(this.value)" aria-label="Modo de leitura" title="Modo de leitura">
+            <option value="1">ACF Strong</option>
+            <option value="2">2 traduções</option>
+            <option value="3">3 traduções</option>
+            <option value="4">4 traduções</option>
+            <option value="5">5 traduções</option>
+            <option value="6">6 traduções</option>
+            <option value="7">7 traduções</option>
+            <option value="8">8 traduções</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label for="select-font">Fonte:</label>
+          <select id="select-font" onchange="onFontChange(this.value)" autocomplete="off">
+            <option value="'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif" selected>Palatino Linotype</option>
+            <option value="Georgia, serif">Georgia</option>
+            <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Segoe UI</option>
+            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+            <option value="Arial, Helvetica, sans-serif">Arial</option>
+            <option value="'Courier New', Courier, monospace">Courier New</option>
+          </select>
+        </div>
+        <button class="btn-toggle" id="btn-bold" onclick="toggleBold()" title="Negrito"><b>B</b></button>
+        <button class="btn-toggle active" id="btn-originals" onclick="toggleOriginals()" title="Mostrar originais hebraicos e gregos (atalho P)" aria-label="Alternar originais hebraicos e gregos" aria-pressed="true">P</button>
+        <button class="btn-toggle" id="btn-justify" onclick="toggleJustify()" title="Justificar">≡</button>
+        <button class="btn-comfort active" id="btn-comfort" onclick="toggleComfort()" title="Modo Leitura Comfort" aria-pressed="true">🔎 Comfort</button>
+        <button class="btn-physical-bible" onclick="togglePhysicalBible()">📖 Bíblia Física</button>
+        <div class="font-size-control" title="Tamanho do texto">
+          <span id="font-size-readout" class="font-size-readout">15px</span>
+          <div class="font-size-buttons">
+            <button class="btn-toggle" onclick="adjustFontSize(-1)" title="Diminuir texto" aria-label="Diminuir texto">−</button>
+            <button class="btn-toggle" onclick="adjustFontSize(1)" title="Aumentar texto" aria-label="Aumentar texto">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="single-config" id="single-config"></div>
+      <div class="compare-config" id="compare-config">
+        <label class="versions-label">Versões:</label>
+        <label class="versions-label" for="preferred-order-select">Ordem:</label>
+        <select class="compare-select preference-order-select" id="preferred-order-select" onchange="changePreferredOrder(this.value)" aria-label="Ordem de preferência das versões" title="Escolher ordem de preferência">
+          <option value="1">1-Padrão</option>
+          <option value="2">2-Almeidas</option>
+          <option value="3">3-Modernas</option>
+        </select>
+        <select class="compare-select" id="cmp-1" onchange="renderContent()"></select>
+        <select class="compare-select" id="cmp-2" onchange="renderContent()"></select>
+        <select class="compare-select" id="cmp-3" onchange="renderContent()"></select>
+        <select class="compare-select" id="cmp-4" onchange="renderContent()"></select>
+        <select class="compare-select" id="cmp-5" onchange="renderContent()"></select>
+        <select class="compare-select" id="cmp-6" onchange="renderContent()"></select>
+        <select class="compare-select" id="cmp-7" onchange="renderContent()"></select>
+      </div>
+    </div>
+
+    <div class="chapter-picker-box" id="chapter-picker-box">
+      <div class="chapter-picker-title" id="chapter-picker-title">Livro</div>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </div>
+  </section>
+
+  <div class="fixed-header-container" id="fixed-header-container" style="display: none;">
+    <div class="headers-grid" id="headers-grid"></div>
+  </div>
+
+  <main id="main-content">
+    <div class="empty-state">
+      <p>Nenhuma versão carregada no momento.</p>
+      <small>As versões configuradas são carregadas automaticamente; a pasta local pode adicionar versões comparativas.</small>
+    </div>
+  </main>
+
+
+
+  <div class="overlay" id="strong-overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head"><h2 class="modal-title" id="strong-title">Strong</h2><button class="close-btn" data-close="strong-overlay">×</button></div>
+      <div class="modal-body" id="strong-body"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="results-overlay" role="dialog" aria-modal="true">
+    <div class="modal wide">
+      <div class="modal-head"><h2 class="modal-title" id="results-title">Resultados</h2><button class="close-btn" data-close="results-overlay">×</button></div>
+      <div class="modal-body" id="results-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    'use strict';
+
+    // As configurações editáveis ficam centralizadas no início do HTML.
+    const {
+      ACF_STRONG_REMOTE_CONFIG,
+      BIBLIAS_AUTO_LOAD,
+      PREFERRED_ORDER_PRESETS: preferredOrderPresets,
+      VERSION_KEY_ALIASES,
+      PREFERRED_ORDER_STORAGE_KEY
+    } = window.BIBLIA_VERITAS_CONFIG;
+
+    const BOOKS = [["Gênesis",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]],["Êxodo",[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]],["Levítico",[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]],["Números",[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13]],["Deuteronômio",[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12]],["Josué",[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33]],["Juízes",[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25]],["Rute",[22,23,18,22]],["1 Samuel",[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13]],["2 Samuel",[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25]],["1 Reis",[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53]],["2 Reis",[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30]],["1 Crônicas",[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30]],["2 Crônicas",[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23]],["Esdras",[11,70,13,24,17,22,28,36,15,44]],["Neemias",[11,20,32,23,19,19,73,18,38,39,36,47,31]],["Ester",[22,23,15,17,14,14,10,17,32,3]],["Jó",[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17]],["Salmos",[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6]],["Provérbios",[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31]],["Eclesiastes",[18,26,22,16,20,12,29,17,18,20,10,14]],["Cânticos",[17,17,11,16,16,13,13,14]],["Isaías",[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24]],["Jeremias",[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34]],["Lamentações",[22,22,66,22,22]],["Ezequiel",[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35]],["Daniel",[21,49,30,37,31,28,28,27,27,21,45,13]],["Oséias",[11,23,5,19,15,11,16,14,17,15,12,14,16,9]],["Joel",[20,32,21]],["Amós",[15,16,15,13,27,14,17,14,15]],["Obadias",[21]],["Jonas",[17,10,10,11]],["Miquéias",[16,13,12,13,15,16,20]],["Naum",[15,13,19]],["Habacuque",[17,20,19]],["Sofonias",[18,15,20]],["Ageu",[15,23]],["Zacarias",[21,13,10,14,11,15,14,23,17,12,17,14,9,21]],["Malaquias",[14,17,18,6]],["Mateus",[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]],["Marcos",[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20]],["Lucas",[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]],["João",[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25]],["Atos",[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31]],["Romanos",[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27]],["1 Coríntios",[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24]],["2 Coríntios",[24,17,18,18,21,18,16,24,15,18,33,21,14]],["Gálatas",[24,21,29,31,26,18]],["Efésios",[23,22,21,32,33,24]],["Filipenses",[30,30,21,23]],["Colossenses",[29,23,25,18]],["1 Tessalonicenses",[10,20,13,18,28]],["2 Tessalonicenses",[12,17,18]],["1 Timóteo",[20,15,16,16,25,21]],["2 Timóteo",[18,26,17,22]],["Tito",[16,15,15]],["Filemom",[25]],["Hebreus",[14,18,19,16,14,20,28,13,28,39,40,29,25]],["Tiago",[27,26,18,17,20]],["1 Pedro",[25,25,22,19,14]],["2 Pedro",[21,22,18]],["1 João",[10,29,24,21,21]],["2 João",[13]],["3 João",[14]],["Judas",[25]],["Apocalipse",[20,29,22,11,14,17,17,13,21,11,19,17,18,20,8,21,18,24,21,15,27,21]]];
+    const EXPECTED_VERSES = 31102;
+    const AUXILIARY_CODES = new Set(['H9000','H9003','H9004','H9005','H9009']);
+    const PAGE_SIZE = 50;
+    const ACF_KEY = '__ACF_STRONG__';
+    const QUICK_ACF_1994_KEY = 'ACF';
+    let activePreferredOrderPreset = 1;
+    try {
+      const savedPreferredOrder = localStorage.getItem(PREFERRED_ORDER_STORAGE_KEY);
+      if (['1','2','3'].includes(savedPreferredOrder)) activePreferredOrderPreset = Number(savedPreferredOrder);
+    } catch (err) {
+      // Se o navegador bloquear o armazenamento local, a Ordem 1 continua sendo o padrão.
+    }
+
+    let bibles = {};
+    let selectedColumnsCount = 1; // total de colunas, incluindo ACF+Strong
+    let currentBookIndex = 0;
+    let currentChapterIndex = 0;
+    let currentFontSizePx = 15;
+    let physicalState = 0;
+    let isBoldActive = false;
+    let isJustifyActive = false;
+    let isComfortActive = false; // ativado no início da aplicação por toggleComfort()
+    let focusedVerseNumber = null; // usado somente para posicionar resultados de busca, sem realce visual
+    let acf1994CompareOpen = false;
+    let returnLocation = null;
+    let toastTimer = null;
+    const startupLoadState = { acfDone:false, acfOk:false, comparativesDone:false, summaryShown:false, failures:[] };
+
+    const acfState = {
+      bibleLines: [], plainTexts: [], strongIndex: new Map(), strongDB: null,
+      verseMeta: [], chapterStarts: [], currentStrongCodes: [], currentStrongCode: null,
+      results: null, resultsPage: 0, resultOrigin: null, ready: false
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function buildCanon() {
+      let idx = 0;
+      BOOKS.forEach((book, bi) => {
+        const starts = [];
+        book[1].forEach((count, ci) => {
+          starts.push(idx);
+          for (let v=1; v<=count; v++) {
+            acfState.verseMeta.push({book:bi, chapter:ci, verse:v, label:`${book[0]} ${ci+1}:${v}`});
+            idx++;
+          }
+        });
+        acfState.chapterStarts.push(starts);
+      });
+    }
+    buildCanon();
+
+    function fixGitHubRawLink(url) {
+      const value = String(url || '').trim();
+      if (value.includes('github.com') && value.includes('/blob/')) {
+        return value.replace('github.com','raw.githubusercontent.com').replace('/blob/','/');
+      }
+      return value;
+    }
+
+    async function fetchText(url, label) {
+      const raw = fixGitHubRawLink(url);
+      const res = await fetch(raw, {method:'GET', mode:'cors', credentials:'omit', cache:'default', redirect:'follow'});
+      if (!res.ok) throw new Error(`${label}: HTTP ${res.status}`);
+      const type = String(res.headers.get('content-type') || '').toLowerCase();
+      const text = (await res.text()).replace(/^\uFEFF/, '');
+      if (!text.trim()) throw new Error(`${label}: arquivo vazio`);
+      if (type.includes('text/html') || /^\s*<!doctype\s+html/i.test(text) || /^\s*<html[\s>]/i.test(text)) {
+        throw new Error(`${label}: foi recebida uma página HTML em vez do arquivo de dados`);
+      }
+      return text;
+    }
+
+    function showToast(msg, duration=3000) {
+      const toast = $('toast');
+      if (!toast) return;
+      if (toastTimer) clearTimeout(toastTimer);
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      if (duration > 0) toastTimer = setTimeout(() => { toast.style.display='none'; toastTimer=null; }, duration);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function normalizeStrong(letter,num) { return `${letter.toUpperCase()}${Number(num)}`; }
+    function normText(s) { return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+    function isWordChar(ch) { return !!ch && /[\p{L}\p{N}]/u.test(ch); }
+    function stripTags(s) { return String(s||'').replace(/<[^>]*>/g,''); }
+    function cleanPlain(raw) { return String(raw||'').replace(/<TS>[\s\S]*?<Ts>/gi,' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
+    function attrValue(tagBody,name) {
+      const re = new RegExp('\\b'+name+'\\s*=\\s*(["\\\'])(.*?)\\1','i');
+      const m = String(tagBody||'').match(re); return m ? m[2] : '';
+    }
+
+    function parseVerse(raw) {
+      const titles=[];
+      let body=String(raw||'').replace(/<TS>([\s\S]*?)<Ts>/gi,(_,t)=>{titles.push(stripTags(t).trim());return '';});
+      const chunks=body.split(/<wt>/gi), segs=[];
+      const lead=stripTags(chunks[0]); if(lead) segs.push({type:'plain',text:lead});
+      for(let i=1;i<chunks.length;i++){
+        const part=chunks[i]; const firstTag=part.indexOf('<');
+        let pt=firstTag<0?part:part.slice(0,firstTag); let rest=firstTag<0?'':part.slice(firstTag);
+        pt=stripTags(pt);
+        const refs=[]; let current=null;
+        const re=/<W([HG])(\d+)>|<WT([^>]*)>|<[^>]+>/gi; let m;
+        while((m=re.exec(rest))){
+          if(m[1]){ current={code:normalizeStrong(m[1],m[2]),lemma:'',morph:''}; refs.push(current); }
+          else if(m[3]!==undefined && current && !current.morph){ current.morph=m[3]; current.lemma=attrValue(m[3],'l'); }
+        }
+        const suffix=stripTags(rest);
+        if(pt || refs.length) segs.push({type:'word',pt,refs,suffix}); else if(suffix) segs.push({type:'plain',text:suffix});
+      }
+      return {titles,segs};
+    }
+
+    function getStrongEntry(code) {
+      const db=acfState.strongDB; if(!db) return null;
+      if(db.entries && db.entries[code]) return db.entries[code];
+      if(db.supplemental && db.supplemental[code]) return db.supplemental[code];
+      const hs=db.hebrew_special_sections;
+      if(Array.isArray(hs)) return hs.find(x=>x && (x.strong===code || x.code===code)) || null;
+      if(hs && hs[code]) return hs[code];
+      return null;
+    }
+
+    function fallbackOriginal(ref) {
+      if(ref.lemma) return ref.lemma;
+      const e=getStrongEntry(ref.code); if(!e) return '';
+      if(Array.isArray(e.original_forms) && e.original_forms.length) return e.original_forms[0];
+      return e.lemma || '';
+    }
+
+    function dictionaryPartOfSpeech(code) {
+      const e=getStrongEntry(code);
+      const meta=String(e?.metadata_text||'').toLowerCase();
+      if(!meta) return 'Strong';
+      if(/(?:^|[;,(\s])v(?:[;,.\s)]|$)/i.test(meta)) return 'Verbo';
+      if(/\bn\s*pr\b|\bn\s*[mfu]\b|(?:^|[;,(\s])n(?:[;,.\s)]|$)/i.test(meta)) return 'Substantivo';
+      if(/\badj\b/i.test(meta)) return 'Adjetivo';
+      if(/\badv\b/i.test(meta)) return 'Advérbio';
+      if(/\bprep\b/i.test(meta)) return 'Preposição';
+      if(/\bconj\b/i.test(meta)) return 'Conjunção';
+      if(/\bpron\b/i.test(meta)) return 'Pronome';
+      return 'Strong';
+    }
+
+    function grammaticalClass(ref) {
+      const raw=String(ref?.morph||'').trim(), u=raw.toUpperCase();
+      if(!raw) return dictionaryPartOfSpeech(ref?.code);
+      if(/^NMPR(?:\.|$)/i.test(raw) || /^SUBS(?:\.|$)/i.test(raw)) return 'Substantivo';
+      if(/^VERB(?:\.|$)/i.test(raw)) return 'Verbo';
+      if(/^ADJV(?:\.|$)/i.test(raw)) return 'Adjetivo';
+      if(/^ADVB(?:\.|$)/i.test(raw)) return 'Advérbio';
+      if(/^PREP(?:\.|$)/i.test(raw)) return 'Preposição';
+      if(/^CONJ(?:\.|$)/i.test(raw)) return 'Conjunção';
+      if(/^ART(?:\.|$)/i.test(raw)) return 'Artigo';
+      if(/^(PRDE|PRPS|PRIN)(?:\.|$)/i.test(raw)) return 'Pronome';
+      if(/^NEGA(?:\.|$)/i.test(raw)) return 'Partícula negativa';
+      if(/^INRG(?:\.|$)/i.test(raw)) return 'Partícula interrogativa';
+      if(/^INTJ(?:\.|$)/i.test(raw)) return 'Interjeição';
+      if(/^N-PRI(?:-|$)/.test(u) || /^N-/.test(u)) return 'Substantivo';
+      if(/^V-/.test(u)) return 'Verbo';
+      if(/^A-/.test(u)) return 'Adjetivo';
+      if(/^T-/.test(u)) return 'Artigo';
+      if(/^P-/.test(u) || /^[DIXRCFKSQ]-/.test(u)) return 'Pronome';
+      if(/^PREP(?:-|$)/.test(u)) return 'Preposição';
+      if(/^CONJ(?:-|$)/.test(u) || /^COND(?:-|$)/.test(u)) return 'Conjunção';
+      if(/^ADV(?:-|$)/.test(u)) return 'Advérbio';
+      if(/^PRT-N(?:-|$)/.test(u)) return 'Partícula negativa';
+      if(/^PRT-I(?:-|$)/.test(u)) return 'Partícula interrogativa';
+      if(/^PRT(?:-|$)/.test(u)) return 'Partícula';
+      if(/^INJ(?:-|$)/.test(u)) return 'Interjeição';
+      if(/^HEB(?:-|$)/.test(u)) return 'Termo hebraico';
+      if(/^ARAM(?:-|$)/.test(u)) return 'Termo aramaico';
+      return dictionaryPartOfSpeech(ref?.code);
+    }
+
+    function hoverLabelForRefs(refs) {
+      if(!Array.isArray(refs) || !refs.length) return '';
+      if(refs.length===1) return `${refs[0].code}\n${grammaticalClass(refs[0])}`;
+      return refs.map(r=>`${r.code} · ${grammaticalClass(r)}`).join('\n');
+    }
+
+    // Busca parcial por prefixo: "castig" encontra "castigado", "castigar", "castigo", "castigou" etc.
+    // O início do termo precisa coincidir com o início de uma palavra; o fim pode estar incompleto.
+    function countPartialTerm(text, query) {
+      const n=normText(text), needle=normText(query).trim();
+      if(!needle) return 0;
+      let pos=0, count=0, hit;
+      while((hit=n.indexOf(needle,pos))!==-1){
+        const before=n[hit-1];
+        if(!isWordChar(before)) count++;
+        pos=hit+Math.max(1,needle.length);
+      }
+      return count;
+    }
+
+    function appendHighlightedText(parent,text,query) {
+      if(!query){ parent.append(document.createTextNode(text)); return; }
+      const q=normText(query).trim(); if(!q){parent.append(document.createTextNode(text));return;}
+      const n=normText(text); let scan=0, emit=0, hit;
+      while((hit=n.indexOf(q,scan))!==-1){
+        const before=n[hit-1];
+        if(!isWordChar(before)){
+          if(hit>emit) parent.append(document.createTextNode(text.slice(emit,hit)));
+          const mark=document.createElement('span'); mark.className='search-mark'; mark.textContent=text.slice(hit,hit+q.length); parent.append(mark);
+          emit=hit+q.length; scan=emit;
+        } else scan=hit+1;
+      }
+      if(emit<text.length) parent.append(document.createTextNode(text.slice(emit)));
+    }
+
+    function buildInterlinear(raw,{highlightCode=null,searchQuery=null,includeTitles=true,parsedVerse=null}={}) {
+      const parsed=parsedVerse||parseVerse(raw), frag=document.createDocumentFragment();
+      if(includeTitles){
+        parsed.titles.forEach(t=>{if(t){const h=document.createElement('div');h.className='acf-section-title';h.textContent=t;frag.append(h);}});
+      }
+      const line=document.createElement('span'); line.className='acf-verse-text';
+      parsed.segs.forEach(seg=>{
+        if(seg.type==='plain'){
+          const s=document.createElement('span');s.className='acf-plain';appendHighlightedText(s,seg.text,searchQuery);line.append(s);return;
+        }
+        const wrap=document.createElement('span');wrap.className='acf-iw';
+        const codes=seg.refs.map(r=>r.code);
+        if(codes.length){
+          wrap.classList.add('clickable');
+          wrap.dataset.codes=codes.join(',');
+          wrap.dataset.hoverLabel=hoverLabelForRefs(seg.refs);
+          wrap.setAttribute('aria-label',hoverLabelForRefs(seg.refs).replace(/\n/g,' — '));
+        }
+        if(highlightCode && codes.includes(highlightCode)) wrap.classList.add('strong-hit');
+        const orig=document.createElement('span');orig.className='acf-orig';
+        if(codes.some(c=>c.startsWith('H'))) orig.classList.add('hebrew-original');
+        else if(codes.some(c=>c.startsWith('G'))) orig.classList.add('greek-original');
+        const originals=seg.refs.map(fallbackOriginal).filter(Boolean);
+        orig.textContent=originals.join(' · ') || '\u00a0';
+        const pt=document.createElement('span');pt.className='acf-pt';appendHighlightedText(pt,seg.pt,searchQuery);
+        wrap.append(orig,pt); line.append(wrap);
+        if(seg.suffix){const s=document.createElement('span');s.className='acf-plain';appendHighlightedText(s,seg.suffix,searchQuery);line.append(s);}
+      });
+      frag.append(line); return frag;
+    }
+
+    async function loadACFStrongBible(text) {
+      let lines=String(text||'').split(/\r?\n/); while(lines.length && lines[lines.length-1]==='') lines.pop();
+      if(lines.length<EXPECTED_VERSES) throw new Error(`ACF+Strong possui ${lines.length} linhas; esperado: ${EXPECTED_VERSES}`);
+      acfState.bibleLines=lines.slice(0,EXPECTED_VERSES);
+      acfState.plainTexts=new Array(EXPECTED_VERSES);
+      acfState.strongIndex=new Map();
+      const batch=600;
+      for(let i=0;i<EXPECTED_VERSES;i+=batch){
+        const end=Math.min(EXPECTED_VERSES,i+batch);
+        for(let x=i;x<end;x++){
+          const raw=acfState.bibleLines[x]; acfState.plainTexts[x]=cleanPlain(raw);
+          const seen=new Set(), re=/<W([HG])(\d+)>/gi; let m;
+          while((m=re.exec(raw))){
+            const code=normalizeStrong(m[1],m[2]); let rec=acfState.strongIndex.get(code);
+            if(!rec){rec={count:0,verses:[]};acfState.strongIndex.set(code,rec);} rec.count++;
+            if(!seen.has(code)){rec.verses.push(x);seen.add(code);}
+          }
+        }
+        if(i % 3000 === 0) await new Promise(r=>setTimeout(r,0));
+      }
+      acfState.ready=true;
+      $('acf-search-input').disabled=false;
+      $('acf-search-btn').disabled=false;
+      updateStatus();
+      renderContent();
+    }
+
+    async function loadACFStrongSources() {
+      try {
+        showToast('Carregando ACF+Strong do GitHub...',0);
+        const bibleText=await fetchText(ACF_STRONG_REMOTE_CONFIG.BIBLIA_ACF_STRONG_URL,'ACF+Strong');
+        await loadACFStrongBible(bibleText);
+        showToast('ACF+Strong pronta. Carregando dicionário Strong...',0);
+        const dictText=await fetchText(ACF_STRONG_REMOTE_CONFIG.DICIONARIO_STRONG_URL,'Dicionário Strong');
+        const db=JSON.parse(dictText);
+        if(!db || typeof db!=='object' || !db.entries) throw new Error('Dicionário Strong sem a chave "entries"');
+        acfState.strongDB=db;
+        renderContent();
+        startupLoadState.acfDone=true;
+        startupLoadState.acfOk=true;
+        if(startupLoadState.comparativesDone) maybeShowStartupSummary();
+        else showToast('ACF+Strong e Dicionário Strong carregados.',3000);
+      } catch(err) {
+        console.error(err);
+        startupLoadState.acfDone=true;
+        showToast('Falha ao carregar ACF+Strong: '+err.message,9000);
+        renderContent();
+      }
+    }
+
+    // Normaliza formatos tradicionais e o JSON da Bíblia Ave-Maria.
+    function bookKey(name) {
+      let k=normText(name).replace(/[^a-z0-9]/g,'');
+      k=k.replace(/^iii(?=[a-z])/,'3').replace(/^ii(?=[a-z])/,'2').replace(/^i(?=[a-z])/,'1');
+      const aliases={salmo:'salmos',canticodoscanticos:'canticos',cantares:'canticos',canticodeSalomao:'canticos',
+        canticosdoscanticos:'canticos',canticodesalomao:'canticos',atosdosapostolos:'atos',
+        filemon:'filemom',lamentacoesdejeremias:'lamentacoes',
+        eclesiastesoucoelet:'eclesiastes',coelet:'eclesiastes',apocalipsedejoao:'apocalipse'};
+      return aliases[k]||k;
+    }
+    function normalizeBibleData(data) {
+      const traditional=Array.isArray(data)?data:Array.isArray(data?.books)?data.books:null;
+      let source=traditional;
+      if(!source && data && typeof data==='object') {
+        source=Object.values(data).filter(Array.isArray).flat().filter(b=>b && (b.capitulos||b.chapters));
+      }
+      if(!source?.length) return null;
+      const canon=BOOKS.map(b=>({name:b[0],abbrev:'',chapters:[]}));
+      const byName=new Map(BOOKS.map((b,i)=>[bookKey(b[0]),i]));
+      let matched=0;
+      for(const [i,b] of source.entries()) {
+        if(!b || typeof b!=='object') continue;
+        const name=b.name||b.nome||b.book||'';
+        const idx=byName.get(bookKey(name)) ?? (traditional && source.length===66 ? i : -1);
+        if(idx<0 || idx>=canon.length) continue;
+        const raw=b.chapters||b.capitulos;
+        if(!Array.isArray(raw)) continue;
+        const chapters=[];
+        for(const [ci,c] of raw.entries()) {
+          const cn=Number(c?.capitulo??c?.chapter??ci+1);
+          if(!Number.isInteger(cn)||cn<1||cn>200) continue;
+          const verses=Array.isArray(c)?c:c?.versiculos||c?.verses;
+          if(!Array.isArray(verses)) continue;
+          const out=[];
+          for(const [vi,v] of verses.entries()) {
+            const vn=Number(v?.versiculo??v?.verse??vi+1);
+            const text=typeof v==='string'?v:v?.texto??v?.text;
+            if(Number.isInteger(vn)&&vn>0&&vn<=300&&typeof text==='string') out[vn-1]=text;
+          }
+          chapters[cn-1]=out;
+        }
+        if(chapters.some(c=>c?.some(v=>typeof v==='string'&&v.trim()))) {
+          canon[idx]={name:name||BOOKS[idx][0],abbrev:b.abbrev||'',chapters}; matched++;
+        }
+      }
+      return matched>=1?canon:null;
+    }
+
+    async function loadComparative(item) {
+      const raw=fixGitHubRawLink(item.link);
+      let lastError;
+      for(let attempt=0;attempt<2;attempt++) {
+        const controller=new AbortController();
+        const timer=setTimeout(()=>controller.abort(),25000);
+        try {
+          const res=await fetch(raw,{mode:'cors',credentials:'omit',cache:attempt?'reload':'default',signal:controller.signal});
+          if(!res.ok) throw new Error('HTTP '+res.status);
+          const text=(await res.text()).replace(/^\uFEFF/,'');
+          const normalized=normalizeBibleData(JSON.parse(text));
+          if(!normalized) throw new Error('JSON sem livros/versículos reconhecidos');
+          bibles[item.name.toUpperCase()]=normalized;
+          return;
+        } catch(err) { lastError=err; if(/HTTP (404|403)/.test(err.message)) break; }
+        finally { clearTimeout(timer); }
+      }
+      throw lastError;
+    }
+    async function autoLoadOtherBibles() {
+      const items=BIBLIAS_AUTO_LOAD.filter(item=>item.link);
+      const results=await Promise.allSettled(items.map(async item=>{
+        await loadComparative(item); updateControls();
+      }));
+      startupLoadState.failures=results.flatMap((r,i)=>{
+        if(r.status==='fulfilled') return [];
+        const msg=items[i].name+': '+(r.reason?.message||String(r.reason));
+        console.error(msg); return [msg];
+      });
+      startupLoadState.comparativesDone=true;
+      maybeShowStartupSummary();
+    }
+
+    function startupSummaryText() {
+      const count=Object.keys(bibles).filter(k=>k.toUpperCase()!==QUICK_ACF_1994_KEY).length;
+      return `ACF+Strong + ${count} versão(ões)${bibles[QUICK_ACF_1994_KEY]?' + ACF94':''}`;
+    }
+
+    function maybeShowStartupSummary() {
+      if(startupLoadState.summaryShown || !startupLoadState.acfDone || !startupLoadState.acfOk || !startupLoadState.comparativesDone) return;
+      startupLoadState.summaryShown=true;
+      showToast(startupSummaryText()+(startupLoadState.failures.length?' | Falhas: '+startupLoadState.failures.join('; '):''),startupLoadState.failures.length?15000:5000);
+    }
+
+    function updateStatus() {
+      // O antigo status fixo foi removido do painel. Durante a inicialização,
+      // o resumo aparece uma única vez como pop-up temporário de 5 segundos.
+      maybeShowStartupSummary();
+    }
+
+    function loadFromFolder(event) {
+      const files=event.target.files; if(!files||!files.length)return;
+      const jsonFiles=Array.from(files).filter(f=>f.name.toLowerCase().endsWith('.json'));
+      if(!jsonFiles.length){showToast('Nenhum .json de Bíblia encontrado.');return;}
+      const acf1994Cached=bibles[QUICK_ACF_1994_KEY]||null;
+      bibles={}; if(acf1994Cached)bibles[QUICK_ACF_1994_KEY]=acf1994Cached;
+      Promise.all(jsonFiles.map(file=>new Promise(resolve=>{
+        const reader=new FileReader();
+        reader.onload=e=>{try{
+          let text=e.target.result; if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+          const normalized=normalizeBibleData(JSON.parse(text));
+          if(normalized){let key=file.name.replace(/\.json$/i,'').toUpperCase(); if(key==='ACF')key='ACF-JSON'; bibles[key]=normalized;}
+        }catch(err){console.error(file.name,err);}resolve();};
+        reader.onerror=resolve;reader.readAsText(file,'UTF-8');
+      }))).then(()=>{updateStatus();updateControls();showToast('Pasta de versões comparativas carregada.');});
+    }
+
+    function togglePhysicalBible() {
+      physicalState=(physicalState+1)%3;
+      document.body.classList.remove('physical-bege','physical-cinza');
+      if(physicalState===1){document.body.classList.add('physical-bege');showToast('Bíblia Física: Bege Claro 📖',1800);}
+      else if(physicalState===2){document.body.classList.add('physical-cinza');showToast('Bíblia Física: Cinza 📄',1800);}
+      else showToast('Modo Padrão 🌙',1800);
+    }
+    function toggleComfort() {
+      isComfortActive=!isComfortActive; $('btn-comfort').classList.toggle('active',isComfortActive); $('btn-comfort').setAttribute('aria-pressed', String(isComfortActive));
+      if(isComfortActive){
+        document.documentElement.style.setProperty('--line-height-mode','1.18');
+        document.documentElement.style.setProperty('--letter-spacing-mode','-0.3px');
+        document.documentElement.style.setProperty('--word-spacing-mode','-0.5px');
+        document.documentElement.style.setProperty('--hyphens-mode','auto');
+        if(!isJustifyActive) toggleJustify();
+      }else{
+        document.documentElement.style.setProperty('--line-height-mode','1.6');
+        document.documentElement.style.setProperty('--letter-spacing-mode','normal');
+        document.documentElement.style.setProperty('--word-spacing-mode','normal');
+        document.documentElement.style.setProperty('--hyphens-mode','manual');
+      }
+      scheduleVerseAlignment();
+    }
+    function toggleBold(){isBoldActive=!isBoldActive;$('btn-bold').classList.toggle('active',isBoldActive);document.documentElement.style.setProperty('--text-font-weight',isBoldActive?'bold':'normal');scheduleVerseAlignment();}
+    let originalsHidden = true;
+    function syncOriginalsButton(){
+      document.body.classList.toggle('hide-originals', originalsHidden);
+      const button=$('btn-originals');
+      if(button){
+        button.classList.toggle('active', originalsHidden);
+        button.setAttribute('aria-pressed', String(originalsHidden));
+        button.title = originalsHidden
+          ? 'Mostrar originais hebraicos e gregos (atalho P)'
+          : 'Ocultar originais hebraicos e gregos (atalho P)';
+      }
+    }
+    function toggleOriginals(){
+      originalsHidden = !originalsHidden;
+      syncOriginalsButton();
+      scheduleVerseAlignment();
+    }
+    function toggleJustify(){isJustifyActive=!isJustifyActive;$('btn-justify').classList.toggle('active',isJustifyActive);document.documentElement.style.setProperty('--text-align-mode',isJustifyActive?'justify':'left');scheduleVerseAlignment();}
+    const DEFAULT_READER_FONT = "'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif";
+    function onFontChange(fontFamily){
+      const family=fontFamily||DEFAULT_READER_FONT;
+      document.documentElement.style.setProperty('--font-family',family);
+      const select=$('select-font');
+      if(select && select.value!==family) select.value=family;
+      if(select) select.blur();
+      scheduleVerseAlignment();
+    }
+    let fontSizeReadoutTimer=0;
+    function showFontSizeReadout(){
+      const readout=$('font-size-readout');
+      if(!readout)return;
+      clearTimeout(fontSizeReadoutTimer);
+      readout.classList.remove('is-hidden');
+      fontSizeReadoutTimer=setTimeout(()=>readout.classList.add('is-hidden'),3000);
+    }
+    function adjustFontSize(deltaPx){currentFontSizePx=Math.max(10,Math.min(32,currentFontSizePx+deltaPx));document.documentElement.style.setProperty('--font-size-base',`${currentFontSizePx}px`);$('font-size-readout').textContent=`${currentFontSizePx}px`;showFontSizeReadout();scheduleVerseAlignment();}
+
+    let chapterPickerCollapseTimer=0;
+    function setChapterPickerCollapsed(collapsed){
+      const box=$('chapter-picker-box');
+      if(!box)return;
+      box.classList.toggle('chapter-collapsed',!!collapsed);
+    }
+    function expandChapterPickerTemporarily(){
+      clearTimeout(chapterPickerCollapseTimer);
+      setChapterPickerCollapsed(false);
+      chapterPickerCollapseTimer=setTimeout(()=>setChapterPickerCollapsed(true),5000);
+    }
+    function positionModeControl(){
+      const modeGroup=$('mode-group'), nav=$('mode-home-marker')?.parentElement, compare=$('compare-config');
+      if(!modeGroup||!nav||!compare)return;
+      if(selectedColumnsCount>1){
+        const versionsLabel=compare.querySelector('.versions-label');
+        if(modeGroup.parentElement!==compare) compare.insertBefore(modeGroup,versionsLabel||compare.firstChild);
+      }else if(modeGroup.parentElement!==nav){
+        const marker=$('mode-home-marker');
+        marker.insertAdjacentElement('afterend',modeGroup);
+      }
+    }
+
+    function initNavigation() {
+      const book=$('select-book'); book.innerHTML='';
+      BOOKS.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=b[0];book.append(o);});
+      book.value=currentBookIndex;
+      updateChapters();
+    }
+    function updateChapters() {
+      const chap=$('select-chapter');chap.innerHTML='';
+      BOOKS[currentBookIndex][1].forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`Capítulo ${i+1}`;chap.append(o);});
+      if(currentChapterIndex>=BOOKS[currentBookIndex][1].length) currentChapterIndex=0;
+      chap.value=currentChapterIndex;
+      focusedVerseNumber=null;
+      updateChapterPickerBox();renderContent();
+    }
+    function onBookChange(){currentBookIndex=Number($('select-book').value)||0;currentChapterIndex=0;focusedVerseNumber=null;updateChapters();expandChapterPickerTemporarily();$('main-content').scrollTop=0;}
+    function onChapterChange(){currentChapterIndex=Number($('select-chapter').value)||0;focusedVerseNumber=null;updateChapterPickerBox();renderContent();$('main-content').scrollTop=0;}
+
+    function updateChapterPickerBox(){
+      const box=$('chapter-picker-box'), title=$('chapter-picker-title'), grid=$('chapter-grid');
+      box.style.display='flex';title.innerText=BOOKS[currentBookIndex][0];grid.innerHTML='';
+      BOOKS[currentBookIndex][1].forEach((_,idx)=>{const b=document.createElement('button');b.className='chapter-btn'+(idx===currentChapterIndex?' active':'');b.innerText=idx+1;b.onclick=()=>{currentChapterIndex=idx;focusedVerseNumber=null;$('select-chapter').value=idx;updateChapterPickerBox();renderContent();$('main-content').scrollTop=0;};grid.append(b);});
+    }
+
+    function goToChapter(targetChapterIndex){
+      let b=currentBookIndex,c=targetChapterIndex;
+      if(c<0){if(b===0){showToast('Você já está no primeiro capítulo de Gênesis!');return;}b--;c=BOOKS[b][1].length-1;}
+      else if(c>=BOOKS[b][1].length){if(b>=BOOKS.length-1){showToast('Você já está no último capítulo de Apocalipse!');return;}b++;c=0;}
+      currentBookIndex=b;currentChapterIndex=c;focusedVerseNumber=null;
+      $('select-book').value=b;updateChapters();$('select-chapter').value=c;updateChapterPickerBox();renderContent();$('main-content').scrollTop=0;
+    }
+
+    function getActivePreferredOrder(){
+      return preferredOrderPresets[activePreferredOrderPreset] || preferredOrderPresets[1];
+    }
+
+    function getPreferredOrderIndex(versionKey, order){
+      const key=versionKey.toUpperCase();
+      const preferenceKey=VERSION_KEY_ALIASES[key] || key;
+      return order.indexOf(preferenceKey);
+    }
+
+    function getSortedBibleKeys(){
+      const order=getActivePreferredOrder();
+      return Object.keys(bibles).filter(k=>k.toUpperCase()!==QUICK_ACF_1994_KEY).sort((a,b)=>{
+        const ia=getPreferredOrderIndex(a,order), ib=getPreferredOrderIndex(b,order);
+        if(ia!==-1&&ib!==-1)return ia-ib;
+        if(ia!==-1)return -1;
+        if(ib!==-1)return 1;
+        return a.localeCompare(b);
+      });
+    }
+
+    function updateControls(forceDefaults=false){
+      const keys=getSortedBibleKeys();
+      const preferenceSelect=$('preferred-order-select');
+      if(preferenceSelect) preferenceSelect.value=String(activePreferredOrderPreset);
+      for(let i=1;i<=7;i++){
+        const sel=$(`cmp-${i}`);if(!sel)continue;
+        const old=sel.value;sel.innerHTML='<option value="">-- Nenhuma --</option>';
+        keys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.append(o);});
+        if(old&&keys.includes(old))sel.value=old;
+      }
+      applyDefaultSelections(forceDefaults);renderContent();
+    }
+
+    function changePreferredOrder(value){
+      const preset=Number(value);
+      if(!preferredOrderPresets[preset]) return;
+      activePreferredOrderPreset=preset;
+      try {
+        localStorage.setItem(PREFERRED_ORDER_STORAGE_KEY,String(preset));
+      } catch (err) {
+        // A mudança continua funcionando nesta sessão mesmo sem armazenamento local.
+      }
+      updateControls(true);
+      showToast(`Ordem de preferência ${preset} aplicada.`,1800);
+    }
+
+    function applyDefaultSelections(force=true){
+      const keys=getSortedBibleKeys(), needed=Math.max(0,selectedColumnsCount-1);
+      for(let i=1;i<=7;i++){
+        const sel=$(`cmp-${i}`); if(!sel)continue;
+        if(i<=needed){
+          if(force || !sel.value || !keys.includes(sel.value)) sel.value=keys[i-1]||'';
+        } else if(force) sel.value='';
+      }
+    }
+
+    function onModeChange(valStr){
+      selectedColumnsCount=Math.max(1,Math.min(8,parseInt(valStr)||1));
+      const single=$('single-config'), compare=$('compare-config');
+      if(selectedColumnsCount===1){
+        single.classList.remove('hidden');
+        compare.classList.remove('active');
+      }else{
+        single.classList.add('hidden');
+        compare.classList.add('active');
+        for(let i=1;i<=7;i++){
+          const s=$(`cmp-${i}`);
+          if(s)s.style.display=i<=selectedColumnsCount-1?'inline-block':'none';
+        }
+      }
+      positionModeControl();
+      applyDefaultSelections(true);renderContent();
+    }
+
+    function getActiveVersions(){
+      const active=[ACF_KEY];
+      if(selectedColumnsCount>1){
+        for(let i=1;i<=selectedColumnsCount-1;i++){const val=$(`cmp-${i}`)?.value;if(val&&bibles[val]&&!active.includes(val))active.push(val);}
+      }
+      return active;
+    }
+
+    function acfIndex(book=currentBookIndex,chapter=currentChapterIndex,verse=1){return acfState.chapterStarts[book][chapter]+verse-1;}
+    function locationFromIndex(idx){const m=acfState.verseMeta[idx];return m?{book:m.book,chapter:m.chapter,verse:m.verse}:null;}
+    function currentLocation(){return {book:currentBookIndex,chapter:currentChapterIndex,verse:focusedVerseNumber||1};}
+    function syncLocationControls(){
+      $('select-book').value=currentBookIndex;
+      const chap=$('select-chapter');chap.innerHTML='';BOOKS[currentBookIndex][1].forEach((_,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`Capítulo ${i+1}`;chap.append(o);});chap.value=currentChapterIndex;
+      updateChapterPickerBox();
+    }
+    function updateBackButton(){$('acf-back-btn').style.display=returnLocation?'inline-flex':'none';}
+    function goToBibleLocation(loc,{rememberOrigin=null}={}){
+      if(!loc)return;if(rememberOrigin)returnLocation={...rememberOrigin};
+      currentBookIndex=loc.book;currentChapterIndex=loc.chapter;focusedVerseNumber=loc.verse||null;
+      syncLocationControls();renderContent();updateBackButton();requestAnimationFrame(scrollToFocusedVerse);
+    }
+    function scrollToFocusedVerse(){if(!focusedVerseNumber)return;document.getElementById(`verse-row-${focusedVerseNumber}`)?.scrollIntoView({behavior:'smooth',block:'center'});}
+    function returnToPreviousLocation(){if(!returnLocation)return;const loc={...returnLocation};returnLocation=null;updateBackButton();goToBibleLocation(loc);}
+
+    function setACF1994Comparison(open){
+      if(open && !bibles[QUICK_ACF_1994_KEY]){showToast('A ACF 1994 ainda está sendo carregada do GitHub.',2600);return;}
+      acf1994CompareOpen=!!open;
+      renderContent();
+    }
+    function toggleACF1994Comparison(){setACF1994Comparison(!acf1994CompareOpen);}
+    function getVisibleVersions(){
+      const active=getActiveVersions();
+      if(!acf1994CompareOpen) return active;
+      if(active.length===1) return [ACF_KEY,QUICK_ACF_1994_KEY];
+      return [ACF_KEY,QUICK_ACF_1994_KEY,...active.slice(2)];
+    }
+
+    let verseAlignmentFrame=0;
+    function alignComparisonRows(){
+      const main=$('main-content');
+      if(!main) return;
+      const rows=main.querySelectorAll('.verse-row');
+      rows.forEach(row=>{
+        const spacers=row.querySelectorAll('.compare-align-spacer');
+        spacers.forEach(sp=>sp.style.height='0px');
+      });
+      // A segunda leitura força o navegador a recalcular a geometria já sem offsets.
+      rows.forEach(row=>{
+        const acfCell=row.querySelector('.acf-strong-cell');
+        if(!acfCell) return;
+        const ptCandidates=Array.from(acfCell.querySelectorAll('.acf-pt'));
+        const target=ptCandidates.find(el=>el.textContent.trim()) || acfCell.querySelector('.acf-plain') || acfCell.querySelector('.acf-verse-text');
+        if(!target) return;
+        const targetTop=target.getBoundingClientRect().top;
+        row.querySelectorAll('.verse-cell:not(.acf-strong-cell)').forEach(cell=>{
+          const body=cell.querySelector('.regular-verse-body');
+          const spacer=cell.querySelector('.compare-align-spacer');
+          const text=cell.querySelector('.compare-verse-text');
+          if(!body || !spacer || !text) return;
+          const textTop=text.getBoundingClientRect().top;
+          const offset=Math.max(0,targetTop-textTop);
+          spacer.style.height=`${offset.toFixed(2)}px`;
+        });
+      });
+    }
+    function scheduleVerseAlignment(){
+      if(verseAlignmentFrame) cancelAnimationFrame(verseAlignmentFrame);
+      verseAlignmentFrame=requestAnimationFrame(()=>{
+        verseAlignmentFrame=requestAnimationFrame(()=>{
+          verseAlignmentFrame=0;
+          alignComparisonRows();
+        });
+      });
+    }
+
+    function renderContent(){
+      const main=$('main-content'), headerBox=$('fixed-header-container'), headers=$('headers-grid');
+      if(!acfState.ready){headerBox.style.display='none';main.innerHTML='<div class="empty-state"><p>Carregando ACF+Strong...</p><small>A coluna principal será exibida assim que o TXT do GitHub for indexado.</small></div>';return;}
+      if(acf1994CompareOpen && !bibles[QUICK_ACF_1994_KEY]) acf1994CompareOpen=false;
+      const visible=getVisibleVersions();
+      const count=visible.length;
+      const singleACF=(count===1 && visible[0]===ACF_KEY);
+      let colMaxWidth='340px';if(count>6)colMaxWidth='200px';else if(count>4)colMaxWidth='250px';
+      const gridStyle=singleACF
+        ? 'grid-template-columns:minmax(0,1fr); justify-content:center;'
+        : `grid-template-columns: repeat(${count}, minmax(0, ${colMaxWidth})); justify-content: center;`;
+
+      headerBox.style.display='flex';
+      headers.classList.toggle('single-acf-grid',singleACF);
+      headers.style.cssText=gridStyle;
+      headers.innerHTML='';
+      visible.forEach((key,index)=>{
+        const h=document.createElement('div');
+        h.className='column-header'+(key===ACF_KEY?' acf-column-header':'')+(key===QUICK_ACF_1994_KEY&&acf1994CompareOpen?' acf1994-header':'');
+        if(key===ACF_KEY){
+          const inner=document.createElement('div');inner.className='acf-header-inner';
+          const label=document.createElement('span');label.className='acf-header-label';label.textContent=`ACF+Strong 2011 - ${BOOKS[currentBookIndex][0]} ${currentChapterIndex+1}`;
+          const btn=document.createElement('button');btn.className='acf-quick-compare-btn';btn.type='button';btn.textContent='🔍︎';btn.title=bibles[QUICK_ACF_1994_KEY]?'Comparar este capítulo com a ACF 1994':'ACF 1994 carregando…';btn.setAttribute('aria-label','Comparar capítulo com ACF 1994');btn.disabled=!bibles[QUICK_ACF_1994_KEY];btn.onclick=e=>{e.stopPropagation();toggleACF1994Comparison();};
+          inner.append(label,btn);h.append(inner);
+        }else if(key===QUICK_ACF_1994_KEY&&acf1994CompareOpen){
+          const inner=document.createElement('div');inner.className='acf1994-header-inner';
+          const label=document.createElement('span');label.className='acf-header-label';label.textContent=`ACF 1994 - ${BOOKS[currentBookIndex][0]} ${currentChapterIndex+1}`;
+          const close=document.createElement('button');close.className='acf1994-close';close.type='button';close.textContent='×';close.title='Fechar comparação com ACF 1994';close.setAttribute('aria-label','Fechar comparação com ACF 1994');close.onclick=e=>{e.stopPropagation();setACF1994Comparison(false);};
+          inner.append(label,close);h.append(inner);
+        }else{
+          h.textContent=`${key} - ${bibles[key]?.[currentBookIndex]?.name||BOOKS[currentBookIndex][0]} ${currentChapterIndex+1}`;
+        }
+        headers.append(h);
+      });
+
+      const wrapper=document.createElement('div');
+      wrapper.className='reading-wrapper'+(singleACF?' single-acf-reading':'');
+      const verseCount=Math.max(BOOKS[currentBookIndex][1][currentChapterIndex],...visible.filter(k=>k!==ACF_KEY).map(k=>bibles[k]?.[currentBookIndex]?.chapters?.[currentChapterIndex]?.length||0));
+      for(let v=1;v<=verseCount;v++){
+        const row=document.createElement('div');row.className='verse-row';row.id=`verse-row-${v}`;row.style.cssText=gridStyle;
+        visible.forEach(key=>{
+          const cell=document.createElement('div');cell.className='verse-cell'+(key===ACF_KEY?' acf-strong-cell':'')+(key===QUICK_ACF_1994_KEY&&acf1994CompareOpen?' acf1994-cell':'');
+          if(key===ACF_KEY){
+            const idx=acfIndex(currentBookIndex,currentChapterIndex,v);
+            const raw=v<=BOOKS[currentBookIndex][1][currentChapterIndex]?(acfState.bibleLines[idx]||''):'';
+            const parsed=parseVerse(raw);
+            if(parsed.titles.length){
+              const titleBox=document.createElement('div');titleBox.className='acf-section-titles';
+              parsed.titles.forEach(t=>{if(t){const title=document.createElement('div');title.className='acf-section-title';title.textContent=t;titleBox.append(title);}});
+              if(titleBox.childNodes.length) cell.append(titleBox);
+            }
+            const body=document.createElement('div');body.className='verse-body acf-verse-body';
+            const num=document.createElement('span');num.className='verse-num';num.textContent=v;
+            const content=document.createElement('div');content.className='verse-text-content acf-text-content';
+            content.append(buildInterlinear(raw,{includeTitles:false,parsedVerse:parsed}));
+            body.append(num,content);cell.append(body);
+          }else{
+            const spacer=document.createElement('div');spacer.className='compare-align-spacer';cell.append(spacer);
+            const body=document.createElement('div');body.className='verse-body regular-verse-body';
+            const num=document.createElement('span');num.className='verse-num';num.textContent=v;
+            const content=document.createElement('span');content.className='verse-text-content compare-verse-text';
+            const text=bibles[key]?.[currentBookIndex]?.chapters?.[currentChapterIndex]?.[v-1];
+            if(text) content.textContent=text;
+            else{content.style.color='var(--page-muted)';content.textContent='-';}
+            body.append(num,content);cell.append(body);
+          }
+          row.append(cell);
+        });
+        wrapper.append(row);
+      }
+      const nav=document.createElement('div');nav.className='bottom-nav-container';
+      const prev=document.createElement('button');prev.className='bottom-nav-btn';prev.innerHTML='⬅️ Capítulo Anterior';prev.onclick=()=>goToChapter(currentChapterIndex-1);
+      const next=document.createElement('button');next.className='bottom-nav-btn';next.innerHTML='Próximo Capítulo ➡️';next.onclick=()=>goToChapter(currentChapterIndex+1);
+      nav.append(prev,next);wrapper.append(nav);main.innerHTML='';main.append(wrapper);
+      scheduleVerseAlignment();
+      if(document.fonts?.ready) document.fonts.ready.then(scheduleVerseAlignment).catch(()=>{});
+    }
+
+    function renderStrong(code){
+      acfState.currentStrongCode=code;const e=getStrongEntry(code),body=$('strong-body');body.innerHTML='';$('strong-title').textContent=`Strong ${code}`;
+      if(acfState.currentStrongCodes.length>1){const tabs=document.createElement('div');tabs.className='code-tabs';acfState.currentStrongCodes.forEach(c=>{const b=document.createElement('button');b.className='code-tab'+(c===code?' active':'');b.textContent=c;b.onclick=()=>renderStrong(c);tabs.append(b);});body.append(tabs);}
+      if(!acfState.strongDB){const n=document.createElement('div');n.className='notice error';n.textContent='O texto bíblico está disponível, mas o dicionário Strong ainda não foi carregado.';body.append(n);} else if(!e){const n=document.createElement('div');n.className='notice';n.textContent=AUXILIARY_CODES.has(code)?`${code} é um código auxiliar da ACF e não um verbete lexical do dicionário Strong carregado.`:`O código ${code} não foi encontrado no dicionário Strong carregado.`;body.append(n);} else {
+        const top=document.createElement('div');top.className='strong-top';const card=document.createElement('div');card.className='strong-card';const lemma=(e.lemma||(Array.isArray(e.original_forms)?e.original_forms[0]:'')||'—');const trans=e.transliteration_header||(Array.isArray(e.forms)&&e.forms[0]?.transliteration)||'—';card.innerHTML=`<div class="small">${escapeHtml(e.language||e.category||'Verbete Strong')}</div><div class="lemma">${escapeHtml(lemma)}</div><div class="translit">${escapeHtml(trans)}</div><div class="meta-line">${escapeHtml(e.gloss_line||'')}</div>`;
+        const info=document.createElement('div');info.className='strong-card';if(e.metadata_text){const m=document.createElement('div');m.className='meta-line';m.textContent=e.metadata_text;info.append(m);}if(Array.isArray(e.forms)&&e.forms.length>1){const f=document.createElement('div');f.className='meta-line';f.textContent='Formas: '+e.forms.map(x=>`${x.lemma||''}${x.transliteration?` (${x.transliteration})`:''}`).join(' · ');info.append(f);}if(e.source?.page_start){const s=document.createElement('div');s.className='meta-line';s.textContent=`Fonte do dicionário: página ${e.source.page_start}${e.source.page_end&&e.source.page_end!==e.source.page_start?`–${e.source.page_end}`:''}`;info.append(s);}top.append(card,info);body.append(top);
+        if(Array.isArray(e.senses)&&e.senses.length){const senses=document.createElement('div');senses.className='senses';e.senses.forEach(x=>{const label=String(x.label||'').trim(),tail=label.replace(/^\d+/,'').replace(/[^A-Za-z0-9]/g,''),depth=Math.min(4,tail.length);const row=document.createElement('div');row.className='sense';row.style.setProperty('--sense-depth',depth);const l=document.createElement('div');l.className='sense-label';l.textContent=label;const t=document.createElement('div');t.className='sense-text';t.textContent=x.text||'';row.append(l,t);senses.append(row);});body.append(senses);}else if(Array.isArray(e.occurrences)){const n=document.createElement('div');n.className='notice';n.textContent=e.title||'Seção especial do dicionário.';body.append(n);}
+      }
+      const actions=document.createElement('div');actions.className='modal-actions';const occ=document.createElement('button');occ.textContent='Ver outras ocorrências na Bíblia ACF';occ.disabled=!acfState.ready;occ.onclick=()=>openStrongResults(code);actions.append(occ);body.append(actions);
+    }
+    function openStrong(codes){acfState.currentStrongCodes=[...new Set(codes.filter(Boolean))];if(!acfState.currentStrongCodes.length)return;acfState.resultOrigin=currentLocation();renderStrong(acfState.currentStrongCodes[0]);$('strong-overlay').classList.add('open');}
+
+    function searchACF(){
+      if(!acfState.ready)return;const q=$('acf-search-input').value.trim();if(!q)return;
+      const rows=[];let total=0;
+      for(let i=0;i<acfState.plainTexts.length;i++){const c=countPartialTerm(acfState.plainTexts[i],q);if(c){total+=c;rows.push(i);}}
+      acfState.resultOrigin=currentLocation();acfState.results={type:'search',query:q,total,rows};acfState.resultsPage=0;renderResults();$('results-overlay').classList.add('open');
+    }
+    function openStrongResults(code){$('strong-overlay').classList.remove('open');const rec=acfState.strongIndex.get(code)||{count:0,verses:[]};acfState.results={type:'strong',code,total:rec.count,rows:rec.verses.slice()};acfState.resultsPage=0;renderResults();$('results-overlay').classList.add('open');}
+    function renderResults(){
+      const r=acfState.results;if(!r)return;const body=$('results-body');body.innerHTML='';$('results-title').textContent=r.type==='strong'?`Ocorrências de ${r.code}`:`Pesquisa na ACF: “${r.query}”`;
+      const summary=document.createElement('div');summary.className='results-summary';const count=document.createElement('div');count.className='results-count';count.textContent=`${r.total.toLocaleString('pt-BR')} ocorrência(s) em ${r.rows.length.toLocaleString('pt-BR')} versículo(s).`;const hint=document.createElement('div');hint.className='small';hint.textContent='Clique na referência para abrir o capítulo correspondente e posicionar a leitura nesse versículo em todas as colunas abertas.';summary.append(count,hint);body.append(summary);
+      if(!r.rows.length){const n=document.createElement('div');n.className='notice';n.textContent='Nenhuma ocorrência encontrada.';body.append(n);return;}
+      const start=acfState.resultsPage*PAGE_SIZE,end=Math.min(r.rows.length,start+PAGE_SIZE),grid=document.createElement('div');grid.className='result-grid';
+      for(let p=start;p<end;p++){const idx=r.rows[p],meta=acfState.verseMeta[idx],row=document.createElement('div');row.className='result-row';const ref=document.createElement('div');ref.className='result-ref';ref.textContent=meta.label;ref.dataset.goto=idx;const verse=document.createElement('div');verse.className='result-verse';verse.append(buildInterlinear(acfState.bibleLines[idx],r.type==='strong'?{highlightCode:r.code}:{searchQuery:r.query}));row.append(ref,verse);grid.append(row);}body.append(grid);
+      const pages=Math.ceil(r.rows.length/PAGE_SIZE);if(pages>1){const pager=document.createElement('div');pager.className='pager';const prev=document.createElement('button');prev.textContent='← Anterior';prev.disabled=acfState.resultsPage===0;prev.onclick=()=>{acfState.resultsPage--;renderResults();};const info=document.createElement('span');info.textContent=`Página ${acfState.resultsPage+1} de ${pages} · resultados ${start+1}–${end}`;const next=document.createElement('button');next.textContent='Próxima →';next.disabled=acfState.resultsPage>=pages-1;next.onclick=()=>{acfState.resultsPage++;renderResults();};pager.append(prev,info,next);body.append(pager);}
+    }
+
+    function closeOverlay(id){$(id)?.classList.remove('open');}
+    document.addEventListener('click',e=>{
+      const close=e.target.closest('[data-close]');if(close){closeOverlay(close.dataset.close);return;}
+      const iw=e.target.closest('.acf-iw.clickable');if(iw){openStrong(iw.dataset.codes.split(','));return;}
+      const ref=e.target.closest('.result-ref[data-goto]');if(ref){const idx=Number(ref.dataset.goto),loc=locationFromIndex(idx);closeOverlay('results-overlay');goToBibleLocation(loc,{rememberOrigin:acfState.resultOrigin||currentLocation()});}
+    });
+    ['strong-overlay','results-overlay'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))closeOverlay(id);}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOverlay('strong-overlay');closeOverlay('results-overlay');}});
+    $('acf-search-input').addEventListener('keydown',e=>{if(e.key==='Enter')searchACF();});
+
+    function removeFocusFromControls(){if(document.activeElement&&['SELECT','INPUT','BUTTON'].includes(document.activeElement.tagName))document.activeElement.blur();}
+    window.addEventListener('keydown',e=>{
+      const target=e.target;
+      const typing=!!(target && (target.isContentEditable || ['INPUT','TEXTAREA','SELECT'].includes(target.tagName)));
+      if(typing)return;
+      if(!e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && e.key.toLowerCase()==='p'){
+        e.preventDefault();
+        toggleOriginals();
+        return;
+      }
+      const main=$('main-content'),step=80;
+      if(e.key==='ArrowDown'){e.preventDefault();removeFocusFromControls();main.scrollTop+=step;}
+      else if(e.key==='ArrowUp'){e.preventDefault();removeFocusFromControls();main.scrollTop-=step;}
+      else if(e.key==='ArrowLeft'){e.preventDefault();removeFocusFromControls();goToChapter(currentChapterIndex-1);}
+      else if(e.key==='ArrowRight'){e.preventDefault();removeFocusFromControls();goToChapter(currentChapterIndex+1);}
+      else if(e.key==='+'||e.key==='='){e.preventDefault();adjustFontSize(1);}
+      else if(e.key==='-'||e.key==='_'){e.preventDefault();adjustFontSize(-1);}
+    });
+
+    window.addEventListener('resize',scheduleVerseAlignment,{passive:true});
+
+    window.addEventListener('DOMContentLoaded',()=>{
+      const fontSelect=$('select-font');
+      if(fontSelect){
+        fontSelect.selectedIndex=0;
+        fontSelect.value=DEFAULT_READER_FONT;
+      }
+      onFontChange(DEFAULT_READER_FONT);
+      // Preferências iniciais: leitura limpa (P) e modo Comfort ativado.
+      syncOriginalsButton();
+      toggleComfort();
+      $('font-size-readout').textContent=`${currentFontSizePx}px`;
+      showFontSizeReadout();
+      initNavigation();positionModeControl();updateControls();renderContent();
+      // ACF+Strong é a versão principal e carrega sempre.
+      loadACFStrongSources();
+      // As versões comparativas carregam independentemente, sem bloquear a ACF+Strong.
+      autoLoadOtherBibles();
+    });
+  </script>
+</body>
+</html>
